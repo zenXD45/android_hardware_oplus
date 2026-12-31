@@ -1,14 +1,24 @@
-# Display
-vendor_internal_prop(system_oplus_iris_prop)
+# Oplus property types carried from the Lineage qcom-sepolicy world
+# (declared nowhere in this tree's platform or CLO sepolicy).
+#
+# All vendor_* oplus/qcom prop types are ALREADY declared by their proper
+# owners: hardware/oplus/sepolicy/qti/vendor/property.te (vendor_internal_prop
+# macros: dolby_vision, face, fingerprint, modem, oplus_esim, oplus_rpmb,
+# oplus_se, oplus_touch, oplus_urcc, thermal_engine, wvmkiller) and CLO's
+# device/qcom/sepolicy_vndr property.te files (camera, display, mpctl,
+# nfc_nq, video, audio_debug). Do NOT re-add those here.
+#
+# Only the system_oplus_* family plus the fingerprint prop were declared
+# nowhere. vendor_public = vendor-owned, readable from both system and vendor
+# sides — passes every property neverallow (private/property.te:202/207).
 
-# Fingerprint
-vendor_restricted_prop(system_fingerprint_prop)
+# oplus fingerprint props (oplus.fingerprint.*, gf.debug.*, oplus.goodix.fp —
+# labeled in private/property_contexts) read by the IFAA fingerprint app.
+type system_fingerprint_prop, property_type, vendor_property_type, vendor_public_property_type;
 
-# Radio
-system_public_prop(system_oplus_radio_prop)
-
-# Touch
-system_public_prop(system_oplus_touch_prop)
-
-# Version
-system_vendor_config_prop(system_oplus_project_prop)
+# ro.separate.soft and siblings, read by vendor HALs (fingerprint etc.) and
+# system_ext components.
+type system_oplus_project_prop, property_type, vendor_property_type, vendor_public_property_type;
+type system_oplus_iris_prop, property_type, vendor_property_type, vendor_public_property_type;
+type system_oplus_radio_prop, property_type, system_property_type, system_public_property_type;
+type system_oplus_touch_prop, property_type, vendor_property_type, vendor_public_property_type;

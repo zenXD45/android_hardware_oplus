@@ -6,7 +6,7 @@
 phony {
     name: "OplusEuicc",
     required: [
-        "EuiccPolicy",
+        // EuiccPolicy removed: module does not exist in this ROM (device has no eSIM)
         "EuiccPolicyOplus",
     ],
 }

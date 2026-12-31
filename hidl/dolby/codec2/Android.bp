@@ -4,6 +4,10 @@
 //
 
 cc_binary {
+    // shortcut: disabled — this Lineage HAL is unpackaged in this ROM (Redwood's
+    // prebuilt vendor.dolby_sp service from vendor/oneplus/dolby is the Dolby
+    // implementation); its init_rc collided with dolby-vendor.mk's copy.
+    enabled: false,
     name: "dolbycodec2",
     device_specific: true,
     relative_install_path: "hw",

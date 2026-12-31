@@ -58,6 +58,10 @@ type vendor_proc_oplus_ctp, fs_type, proc_type;
 type vendor_proc_oplus_scheduler, fs_type, proc_type;
 type vendor_sysfs_cb, fs_type, sysfs_type;
 
+# SoC-sensitive sysfs nodes (soc_id etc.) read by rmt_storage, subsystem_daemon,
+# oplus_mdm_feature. Declared in Lineage's qcom sepolicy world; carried here.
+type vendor_sysfs_soc_sensitive, fs_type, sysfs_type;
+
 # Pogo pin keyboard
 type vendor_proc_oplus_pogo_keyboard, fs_type, proc_type;
 

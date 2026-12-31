@@ -29,4 +29,7 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
     hardware/oplus/sepolicy/qti/public/common-um
 endif
 
-include device/lineage/sepolicy/libperfmgr/sepolicy.mk
+# perfmgr power-HAL sepolicy (ported from Lineage device/lineage/sepolicy/libperfmgr
+# into this build's device common tree — CLO trees have no device/lineage)
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    device/oneplus/sm8350-common/sepolicy/libperfmgr/vendor
